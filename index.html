@@ -42,7 +42,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(251,250,25
 .hero{background-image:radial-gradient(700px 420px at 80% 15%,rgba(167,139,250,.22),transparent 70%),radial-gradient(600px 400px at 15% 85%,rgba(244,114,182,.13),transparent 70%),linear-gradient(rgba(124,58,237,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(124,58,237,.04) 1px,transparent 1px);background-size:auto,auto,48px 48px,48px 48px}
 .hero .wrap{text-align:center}
 .badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--p);background:#fff;border:1px solid #e7defc;border-radius:999px;padding:8px 16px;box-shadow:0 4px 14px rgba(124,58,237,.08)}
-.hero h1{font-size:clamp(34px,5vw,60px);line-height:1.08;margin:18px auto 16px;font-weight:800;max-width:1100px}
+.hero h1{font-size:clamp(34px,5vw,60px);line-height:1.08;margin:0 auto 16px;font-weight:800;max-width:1100px}
 .hero p.lead{font-size:clamp(16px,1.8vw,20px);color:var(--soft);max-width:680px;margin:0 auto}
 /* journey */
 .journey{margin:34px auto 0;max-width:1000px;background:#fff;border:1px solid var(--line);border-radius:26px;padding:24px 28px;box-shadow:0 18px 40px rgba(20,26,46,.06);text-align:left}
@@ -65,7 +65,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(251,250,25
 .ticks li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:#ede7fe;color:var(--p);display:grid;place-items:center;font-size:13px;font-weight:700}
 .cls{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 24px 50px rgba(20,26,46,.14);border:6px solid #fff}
 .cls img{width:100%;height:100%;object-fit:cover}
-.mk{position:absolute;width:3%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(0);border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.3);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.mk{position:absolute;width:3.4%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(0);border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.3);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
 .in .mk{transform:translate(-50%,-50%) scale(1)}
 .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:14px;font-weight:600;color:var(--soft)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
@@ -149,7 +149,6 @@ footer{width:100%;text-align:center;color:var(--soft);font-size:14px;margin-top:
 
 <section class="pg hero" id="top"><div class="wrap">
  <div class="rv">
-  <span class="badge">✦ POWERED BY INTERVAL GROUP OF COMPANIES</span>
   <h1>Every Student at Their Level.<br><span class="grad">One Partner for Your School.</span></h1>
   <p class="lead">Interval School Amazone finds where each student really stands, teaches from that level, and reports progress to your management and parents, inside your school.</p>
  </div>
@@ -173,7 +172,7 @@ footer{width:100%;text-align:center;color:var(--soft);font-size:14px;margin-top:
   <ul class="ticks"><li>Works inside your school, alongside your teachers</li><li>Each student starts from their own learning gap</li><li>Clear, regular reports for management and parents</li></ul>
  </div>
  <div class="rv">
-  <div class="cls" id="cls"><img src="img/classroom.webp" alt="A classroom of students facing the blackboard"></div>
+  <div class="cls" id="cls"><img src="img/classroom.webp" alt="Side view of a classroom: students at their desks, each with a coloured level marker"></div>
   <div class="legend"><span><i style="background:var(--l1)"></i>Level 1 · Below average</span><span><i style="background:var(--l2)"></i>Level 2 · Average</span><span><i style="background:var(--l3)"></i>Level 3 · Above average</span></div>
  </div>
 </div></section>
@@ -239,7 +238,7 @@ footer{width:100%;text-align:center;color:var(--soft);font-size:14px;margin-top:
 </div></section>
 
 <script>
-const MK=[[5.5,46,0],[13.8,41.5,2],[23.4,49.5,1],[29.6,44,0],[34.2,41,1],[50.5,40.5,2],[67.5,41,0],[72.4,44,2],[78.8,47.5,1],[82.8,40.5,0],[90.2,42.5,1],[95.5,49.5,2]],LC=['var(--l1)','var(--l2)','var(--l3)'];
+const MK=[[19.5,46.9,2],[28.0,48.4,0],[36.5,46.9,1],[44.9,48.4,2],[52.7,46.9,0],[60.5,48.4,1],[69.0,46.9,2],[77.5,48.4,1],[86.6,46.9,0],[95.1,48.4,1]],LC=['var(--l1)','var(--l2)','var(--l3)'];
 document.getElementById('cls').insertAdjacentHTML('beforeend',MK.map(([x,y,l],i)=>`<i class="mk" style="left:${x}%;top:${y}%;background:${LC[l]};transition-delay:${.3+i*.06}s"></i>`).join(''));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
