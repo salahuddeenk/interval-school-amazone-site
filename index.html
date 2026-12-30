@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Interval School Amazone — Every Student at Their Level</title>
+<meta name="description" content="Interval School Amazone finds where each student really stands, teaches from that level, and reports progress to your management and parents, inside your school.">
+<meta name="theme-color" content="#7c3aed">
+<meta property="og:title" content="Interval School Amazone">
+<meta property="og:description" content="Every student at their level. One partner for your school.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#7c3aed;--b:#2563eb;--ink:#141a2e;--soft:#5b6178;--line:#ece8f4;--bg:#fbfaff;--l1:#E53935;--l2:#F5B800;--l3:#2FA463;--hh:72px}
+*{box-sizing:border-box}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:Poppins,sans-serif;margin:0;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 24px}
+.pg{min-height:100vh;min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;padding:calc(var(--hh) + 28px) 0 36px;position:relative}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--p)}
+.sec-h{text-align:center;max-width:760px;margin:0 auto 36px}
+.sec-h h2{font-size:clamp(28px,4vw,46px);line-height:1.12;margin:10px 0 12px}
+.sec-h p{color:var(--soft);font-size:17px;margin:0}
+.grad{background:linear-gradient(90deg,var(--b),var(--p) 60%,#c026d3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:16px;padding:15px 26px;border-radius:999px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{color:#fff;background:linear-gradient(90deg,#4f46e5,var(--p));box-shadow:0 10px 24px rgba(124,58,237,.3)}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(251,250,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:var(--hh);gap:16px}
+.brand{display:inline-flex;flex-direction:column;align-items:stretch;line-height:1}
+.brand img{height:30px;width:auto}
+.brand span{display:block;font-family:Poppins,sans-serif;font-weight:600;font-size:11.5px;margin-top:5px;white-space:nowrap;color:var(--ink)}
+.links{display:flex;gap:30px;font-weight:500;color:var(--soft);font-size:15px}
+.links a:hover{color:var(--p)}
+.nav .btn{padding:11px 20px;font-size:14px}
+/* hero */
+.hero{background-image:radial-gradient(700px 420px at 80% 15%,rgba(167,139,250,.22),transparent 70%),radial-gradient(600px 400px at 15% 85%,rgba(244,114,182,.13),transparent 70%),linear-gradient(rgba(124,58,237,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(124,58,237,.04) 1px,transparent 1px);background-size:auto,auto,48px 48px,48px 48px}
+.hero .wrap{text-align:center}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--p);background:#fff;border:1px solid #e7defc;border-radius:999px;padding:8px 16px;box-shadow:0 4px 14px rgba(124,58,237,.08)}
+.hero h1{font-size:clamp(34px,5vw,60px);line-height:1.08;margin:18px auto 16px;font-weight:800;max-width:1100px}
+.hero p.lead{font-size:clamp(16px,1.8vw,20px);color:var(--soft);max-width:680px;margin:0 auto}
+/* journey */
+.journey{margin:34px auto 0;max-width:1000px;background:#fff;border:1px solid var(--line);border-radius:26px;padding:24px 28px;box-shadow:0 18px 40px rgba(20,26,46,.06);text-align:left}
+.j-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-size:13px;gap:10px}
+.j-top b{color:var(--p);letter-spacing:.12em;font-weight:600}.j-top b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--p);margin-right:10px}
+.j-top span{color:var(--soft);white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.steps::before{content:"";position:absolute;left:10%;right:10%;top:36px;height:3px;background:linear-gradient(90deg,#f472b6,#a78bfa,#60a5fa);border-radius:3px;opacity:.6}
+.st{text-align:center;position:relative}
+.st .av{width:72px;height:72px;border-radius:50%;overflow:hidden;margin:0 auto 10px;border:4px solid #fff;box-shadow:0 6px 18px rgba(20,26,46,.15);position:relative;background:#fff}
+.st .av img{width:100%;height:100%;object-fit:cover}
+.st em{position:absolute;top:-6px;left:calc(50% + 22px);font-style:normal;font-size:11px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 7px;color:var(--soft)}
+.st h4{font-size:15px;font-weight:600}.st p{margin:2px 0 0;font-size:13px;color:var(--soft)}
+/* split */
+.split{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.split h2{font-size:clamp(28px,3.8vw,42px);line-height:1.15;margin:12px 0 16px}
+.split p{color:var(--soft);font-size:17px;margin:0}
+.ticks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.ticks li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:#ede7fe;color:var(--p);display:grid;place-items:center;font-size:13px;font-weight:700}
+.cls{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 24px 50px rgba(20,26,46,.14);border:6px solid #fff}
+.cls img{width:100%;height:100%;object-fit:cover}
+.mk{position:absolute;width:3%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(0);border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.3);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.in .mk{transform:translate(-50%,-50%) scale(1)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:14px;font-weight:600;color:var(--soft)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+/* how */
+.how{background:#fff}
+.how-top{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.how-top .bar{flex:1;height:4px;border-radius:4px;background:#efeaf9;overflow:hidden}
+.how-top .bar i{display:block;height:100%;background:linear-gradient(90deg,#4f46e5,var(--p));border-radius:4px}
+.how-top span{font-size:13px;font-weight:600;color:var(--soft);white-space:nowrap}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.row.rev .txt{order:2}
+.row .img{border-radius:26px;overflow:hidden;aspect-ratio:16/10;box-shadow:0 24px 50px rgba(20,26,46,.12);border:6px solid #fff;position:relative;background:#f3eefc}
+.row .img>img{width:100%;height:100%;object-fit:cover}
+.num{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:14px;color:#fff;font-family:Poppins;font-weight:700;background:linear-gradient(135deg,#4f46e5,var(--p));box-shadow:0 8px 18px rgba(124,58,237,.3)}
+.row h3{font-size:clamp(24px,3vw,34px);margin:16px 0 10px}
+.row p{color:var(--soft);font-size:17px;margin:0 0 14px}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.facts span{font-size:13px;font-weight:600;background:#f4f0fe;color:#5b21b6;border-radius:999px;padding:6px 12px}
+.ladder{margin-top:14px;display:grid;gap:10px}
+.ladder div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13px}
+.ladder b{display:block;font-family:Poppins;font-size:13px;color:var(--p);margin-bottom:4px}
+.rep{position:absolute;right:14px;top:14px;display:grid;gap:7px;background:rgba(255,255,255,.92);border-radius:16px;padding:12px;box-shadow:0 8px 20px rgba(20,26,46,.1)}
+.rep h5{margin:0 0 2px;font-family:Poppins;font-size:12px;font-weight:600;color:var(--ink)}
+.rep div{font-size:12px;font-weight:600;display:flex;gap:10px;align-items:center;min-width:150px}
+.rep i{width:8px;height:22px;border-radius:4px}.rep strong{margin-left:auto;font-family:Poppins;font-size:17px}
+/* ecosystem */
+.eco{background:#f6f5fb}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.tile:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(20,26,46,.08)}
+.tile .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;margin-bottom:14px}
+.tile h3{font-size:18px;margin-bottom:6px}.tile p{margin:0;color:var(--soft);font-size:14px}
+.tile .n{position:absolute;top:20px;right:20px;font-family:Poppins;font-weight:700;font-size:13px;color:#c4b5fd}
+.tile .tag{position:absolute;top:18px;right:44px;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;background:#fff;border:1px solid var(--line);color:var(--p)}
+.t1{background:linear-gradient(160deg,#f5f3ff,#fff 60%)}.t2{background:linear-gradient(160deg,#eef2ff,#fff 60%)}.t3{background:linear-gradient(160deg,#ecfdf5,#fff 60%)}.t4{background:linear-gradient(160deg,#fff7ed,#fff 60%)}.t5{background:linear-gradient(160deg,#f0fdfa,#fff 60%)}.t6{background:linear-gradient(160deg,#fdf2f8,#fff 60%)}
+.supp{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.supp span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:500}
+/* proof */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:34px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px 16px;text-align:center}
+.stat b{display:block;font-family:Poppins;font-size:clamp(28px,3.4vw,42px);font-weight:700;line-height:1.2}
+.stat span{color:var(--soft);font-size:15px}
+.rec{text-align:center;color:var(--soft);font-size:15px}
+.rec strong{color:var(--ink);display:block;margin-bottom:8px;font-family:Poppins;font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.rec p{margin:0 0 18px}
+/* closing */
+.close{flex-direction:column;justify-content:center}
+.cbox{border-radius:34px;padding:64px 48px;text-align:center;color:#fff;background:radial-gradient(500px 300px at 15% 10%,rgba(255,255,255,.18),transparent 70%),linear-gradient(120deg,#4338ca,#7c3aed 55%,#c026d3);box-shadow:0 30px 70px rgba(124,58,237,.35)}
+.cbox h2{font-size:clamp(30px,4.6vw,52px);line-height:1.1;margin:10px 0 14px}
+.cbox p{opacity:.92;font-size:18px;margin:0 auto 30px;max-width:620px}
+.cbox .eyebrow{color:#e9d5ff}
+.cbox .cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.cbox .btn.w{background:#fff;color:var(--p)}
+.cbox .btn.o{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.4);color:#fff}
+footer{width:100%;text-align:center;color:var(--soft);font-size:14px;margin-top:34px}
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media (max-width:960px){.split,.row{grid-template-columns:1fr;gap:28px}.row.rev .txt{order:0}.bento{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.links{display:none}}
+@media (max-width:600px){:root{--hh:64px}.wrap{padding:0 18px}.pg{padding:calc(var(--hh) + 18px) 0 22px}
+.brand img{height:26px}.nav .btn{padding:9px 14px;font-size:13px}
+.hero h1{margin:16px auto 12px}.journey{margin-top:24px;padding:18px}.j-top{margin-bottom:12px}
+.steps{grid-template-columns:1fr;gap:10px}.steps::before{left:27px;right:auto;top:10px;bottom:10px;width:3px;height:auto;background:linear-gradient(#f472b6,#a78bfa,#60a5fa)}
+.st{display:flex;align-items:center;gap:14px;text-align:left}.st .av{width:52px;height:52px;margin:0;flex:none;border-width:3px}.st em{left:38px;top:-4px}
+.split h2{margin:8px 0 10px}.split p,.row p{font-size:15px}.ticks{margin-top:14px;gap:8px}.ticks li{font-size:14px}.legend{font-size:12px;gap:10px}
+.how-top{margin-bottom:16px}.row h3{margin:10px 0 6px}.ladder div{font-size:12px;padding:8px 10px}.facts span{font-size:12px;padding:5px 10px}
+.rep{right:8px;top:8px;padding:8px;gap:4px}.rep div{min-width:112px;font-size:11px}.rep strong{font-size:14px}.rep i{height:16px}
+.sec-h{margin-bottom:20px}.sec-h p{font-size:15px}
+.bento{gap:10px}.tile{padding:14px;border-radius:16px}.tile .ic{width:36px;height:36px;font-size:18px;margin-bottom:8px;border-radius:10px}.tile h3{font-size:14px}.tile p{font-size:12px}.tile .n{top:12px;right:12px}.tile .tag{display:none}
+.supp{display:none}.stat{padding:18px 10px}.stat span{font-size:13px}.stats{gap:10px;margin-bottom:22px}.rec{font-size:13px}
+.cbox{padding:40px 20px;border-radius:26px}.cbox p{font-size:16px}.cbox .btn{width:100%}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <a class="brand" href="#top" id="brand"><img src="logo.png" alt="Interval" id="blogo"><span id="bname">School Amazone</span></a>
+ <nav class="links"><a href="#how">How it works</a><a href="#services">Services</a><a href="#about">Why Interval</a></nav>
+ <a class="btn pri" href="https://wa.me/918606161271?text=Hi%2C%20I%20would%20like%20a%20free%20School%20Amazone%20diagnosis%20for%20our%20school" target="_blank" rel="noopener">Book free diagnosis</a>
+</div></header>
+
+<section class="pg hero" id="top"><div class="wrap">
+ <div class="rv">
+  <span class="badge">✦ POWERED BY INTERVAL GROUP OF COMPANIES</span>
+  <h1>Every Student at Their Level.<br><span class="grad">One Partner for Your School.</span></h1>
+  <p class="lead">Interval School Amazone finds where each student really stands, teaches from that level, and reports progress to your management and parents, inside your school.</p>
+ </div>
+ <div class="journey rv">
+  <div class="j-top"><b>YOUR STUDENTS' JOURNEY WITH AMAZONE</b><span>5 clear steps</span></div>
+  <div class="steps">
+   <div class="st"><div class="av"><img src="img/assess.webp" style="object-position:30% 45%" alt=""></div><em>01</em><div><h4>Assessment</h4><p>One-to-one, every student</p></div></div>
+   <div class="st"><div class="av"><img src="img/report.webp" style="object-position:28% 60%" alt=""></div><em>02</em><div><h4>Report</h4><p>Class-wise and student-wise</p></div></div>
+   <div class="st"><div class="av"><img src="img/orient.webp" style="object-position:88% 35%" alt=""></div><em>03</em><div><h4>Parent Orientation</h4><p>Students and parents together</p></div></div>
+   <div class="st"><div class="av"><img src="img/remedial.webp" style="object-position:28% 45%" alt=""></div><em>04</em><div><h4>Training</h4><p>Small groups by level</p></div></div>
+   <div class="st"><div class="av"><img src="img/success.webp" style="object-position:50% 40%" alt=""></div><em>05</em><div><h4>Progress</h4><p>Tracked and reported</p></div></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="pg"><div class="wrap split">
+ <div class="rv">
+  <span class="eyebrow">The classroom reality</span>
+  <h2>One class. Many different levels.</h2>
+  <p>Students in the same class are often at very different levels. When one lesson is taught to all of them, some keep up and some fall behind. Amazone makes every level visible, then teaches to it.</p>
+  <ul class="ticks"><li>Works inside your school, alongside your teachers</li><li>Each student starts from their own learning gap</li><li>Clear, regular reports for management and parents</li></ul>
+ </div>
+ <div class="rv">
+  <div class="cls" id="cls"><img src="img/classroom.webp" alt="A classroom of students facing the blackboard"></div>
+  <div class="legend"><span><i style="background:var(--l1)"></i>Level 1 · Below average</span><span><i style="background:var(--l2)"></i>Level 2 · Average</span><span><i style="background:var(--l3)"></i>Level 3 · Above average</span></div>
+ </div>
+</div></section>
+
+<section class="pg how" id="how"><div class="wrap">
+ <div class="how-top rv"><span class="eyebrow">How it works</span><div class="bar"><i style="width:20%"></i></div><span>Step 1 of 5</span></div>
+ <div class="row rv"><div class="txt"><span class="num">01</span><h3>One-to-one assessment</h3><p>One student, one friendly academic counsellor. We find each student's real level in languages and maths, subject by subject.</p><div class="facts"><span>5 minutes per subject</span><span>20 minutes maximum for all subjects</span></div>
+  <div class="ladder"><div><b>Languages</b>Alphabet → Words → Sentences → Writing → Class level</div><div><b>Maths</b>Counting → Number sense &amp; place value → Four operations → Earlier-class concepts → Class level</div></div></div>
+  <div class="img"><img src="img/assess.webp" loading="lazy" alt="A counsellor assessing a student one-to-one with letter and number cards"></div></div>
+</div></section>
+
+<section class="pg how"><div class="wrap">
+ <div class="how-top rv"><span class="eyebrow">How it works</span><div class="bar"><i style="width:40%"></i></div><span>Step 2 of 5</span></div>
+ <div class="row rev rv"><div class="txt"><span class="num">02</span><h3>A clear report, class-wise and student-wise</h3><p>Your school receives a clear report for every class and every student. Each student is placed at Level 1, 2 or 3, so management can see where each class stands at a glance.</p><div class="facts"><span>Class-wise report</span><span>Student-wise report</span><span>Level 1 · 2 · 3</span></div></div>
+  <div class="img"><img src="img/report.webp" loading="lazy" alt="Sample level report on a tablet"><div class="rep"><h5>Sample class report</h5><div><i style="background:var(--l1)"></i>Level 1<strong style="color:var(--l1)">4</strong></div><div><i style="background:var(--l2)"></i>Level 2<strong style="color:#d49b00">5</strong></div><div><i style="background:var(--l3)"></i>Level 3<strong style="color:var(--l3)">3</strong></div></div></div></div>
+</div></section>
+
+<section class="pg how"><div class="wrap">
+ <div class="how-top rv"><span class="eyebrow">How it works</span><div class="bar"><i style="width:60%"></i></div><span>Step 3 of 5</span></div>
+ <div class="row rv"><div class="txt"><span class="num">03</span><h3>Parent orientation</h3><p>We present the class report and the learning plan to students and parents together, so everyone starts with the same clear picture.</p><div class="facts"><span>Students + parents</span><span>Class report explained</span><span>One shared plan</span></div></div>
+  <div class="img"><img src="img/orient.webp" loading="lazy" alt="An Interval team member presenting a class report to students and parents"></div></div>
+</div></section>
+
+<section class="pg how"><div class="wrap">
+ <div class="how-top rv"><span class="eyebrow">How it works</span><div class="bar"><i style="width:80%"></i></div><span>Step 4 of 5</span></div>
+ <div class="row rev rv"><div class="txt"><span class="num">04</span><h3>Training in small groups, by level</h3><p>Students are grouped by their assessed level, not by their class. Interval-trained, certified tutors teach every group.</p><div class="facts"><span>1 tutor : 5 students</span><span>Grouped by level</span><span>Daily classes + homework</span></div></div>
+  <div class="img"><img src="img/remedial.webp" loading="lazy" alt="Small-group classes with one tutor for five students"></div></div>
+</div></section>
+
+<section class="pg how"><div class="wrap">
+ <div class="how-top rv"><span class="eyebrow">How it works</span><div class="bar"><i style="width:100%"></i></div><span>Step 5 of 5</span></div>
+ <div class="row rv"><div class="txt"><span class="num">05</span><h3>Progress you can see</h3><p>Regular checks, a live dashboard and a parent logbook show every step forward. When a student finishes a level early, they move on to the next one.</p><div class="facts"><span>Interim checks</span><span>Final assessment</span><span>Live dashboard</span></div></div>
+  <div class="img"><img src="img/success.webp" loading="lazy" alt="Happy students and their teacher in front of a rising progress graph"></div></div>
+</div></section>
+
+<section class="pg eco" id="services"><div class="wrap">
+ <div class="sec-h rv"><span class="eyebrow">The Amazone ecosystem</span><h2>Everything your school needs, under one roof</h2><p>One partner and one point of contact, from Class 3 to Plus Two.</p></div>
+ <div class="bento rv">
+  <div class="tile t1"><span class="n">01</span><div class="ic" style="background:#ede9fe">🏆</div><h3>LSS / USS / NMMS Coaching</h3><p>Scholarship exam coaching for Classes 4, 7 and 8.</p></div>
+  <div class="tile t2"><span class="n">02</span><div class="ic" style="background:#e0e7ff">📘</div><h3>Foundation Course</h3><p>Classes 3–10 · Maths, English, Malayalam, Hindi and Arabic, in groups of 1:1, 1:3 or 1:5.</p></div>
+  <div class="tile t3"><span class="n">03</span><div class="ic" style="background:#d1fae5">🏫</div><h3>Classroom Foundation Programme</h3><p>Classes 6–10 · All subjects, with students grouped by level.</p></div>
+  <div class="tile t4"><span class="n">04</span><span class="tag">Flagship</span><div class="ic" style="background:#ffedd5">🎯</div><h3>Class-wise Crash Course</h3><p>Foundation basics plus key exam topics, planned for each class, including Class 10.</p></div>
+  <div class="tile t5"><span class="n">05</span><div class="ic" style="background:#ccfbf1">🧭</div><h3>Career Guidance · Interval SkillX</h3><p>Class 6 to Plus Two · Industry experts, workshops and one-to-one mentoring.</p></div>
+  <div class="tile t6"><span class="n">06</span><div class="ic" style="background:#fce7f3">✨</div><h3>Interval Magic Lamps</h3><p>Child-development products and complete learning spaces for your school.</p></div>
+ </div>
+ <div class="supp rv"><span>📊 Live dashboard for management</span><span>📒 Daily parent logbook</span><span>🧑‍🏫 Interval-trained, certified tutors</span><span>📝 Continuous assessment reports</span></div>
+</div></section>
+
+<section class="pg" id="about"><div class="wrap">
+ <div class="sec-h rv"><span class="eyebrow">Why Interval</span><h2>A learning partner trusted across India and the GCC</h2><p>Founded in Kerala. Personalised learning, built on real assessment.</p></div>
+ <div class="stats rv"><div class="stat"><b class="grad">70K+</b><span>enrolled learners</span></div><div class="stat"><b class="grad">3,00,000+</b><span>one-to-one assessments</span></div><div class="stat"><b class="grad">10+ years</b><span>in skill development</span></div><div class="stat"><b class="grad">30+</b><span>countries served</span></div></div>
+ <div class="rec rv"><strong>Recognised and supported by</strong><p>Kerala Startup Mission · Google Startup School · Microsoft Founders Hub · NVIDIA Inception Program · Abu Dhabi Early Childhood Authority</p><strong>Featured in</strong><p>The Indian Express · The Times of India · Mathrubhumi · Manorama News · Zee News</p></div>
+</div></section>
+
+<section class="pg close"><div class="wrap">
+ <div class="cbox rv">
+  <span class="eyebrow">Start with one classroom</span>
+  <h2>One Partner.<br>Every Classroom Brighter.</h2>
+  <p>Begin with a free one-to-one diagnosis of your students. We share the results with you before any programme starts.</p>
+  <div class="cta"><a class="btn w" href="https://wa.me/918606161271?text=Hi%2C%20I%20would%20like%20a%20free%20School%20Amazone%20diagnosis%20for%20our%20school" target="_blank" rel="noopener">Book a Free Diagnosis →</a><a class="btn o" href="tel:+918606161271">Call +91 86061 61271</a></div>
+ </div>
+ <footer>© 2026 Interval School Amazone</footer>
+</div></section>
+
+<script>
+const MK=[[5.5,46,0],[13.8,41.5,2],[23.4,49.5,1],[29.6,44,0],[34.2,41,1],[50.5,40.5,2],[67.5,41,0],[72.4,44,2],[78.8,47.5,1],[82.8,40.5,0],[90.2,42.5,1],[95.5,49.5,2]],LC=['var(--l1)','var(--l2)','var(--l3)'];
+document.getElementById('cls').insertAdjacentHTML('beforeend',MK.map(([x,y,l],i)=>`<i class="mk" style="left:${x}%;top:${y}%;background:${LC[l]};transition-delay:${.3+i*.06}s"></i>`).join(''));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+/* make "School Amazone" exactly as wide as the logo */
+function fitName(){const lg=document.getElementById('blogo'),n=document.getElementById('bname');if(!lg.complete||!lg.offsetWidth)return;n.style.letterSpacing='0px';n.style.fontSize='11.5px';
+ const w=lg.getBoundingClientRect().width;let fs=11.5;const r=document.createRange();r.selectNodeContents(n);let tw=r.getBoundingClientRect().width;fs=Math.min(14,fs*(w/tw)*0.92);n.style.fontSize=fs+'px';
+ tw=r.getBoundingClientRect().width;const ls=(w-tw)/(n.textContent.length-1);n.style.letterSpacing=ls+'px';n.style.width=w+'px'}
+const lg=document.getElementById('blogo');lg.complete?fitName():lg.addEventListener('load',fitName);addEventListener('resize',fitName);
+document.fonts&&document.fonts.ready.then(fitName);
+</script>
+</body>
+</html>
